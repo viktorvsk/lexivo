@@ -1,0 +1,75 @@
+<% content_for :title, "Filter — Lexivo" %>
+
+<div class="container">
+  <% if @word.nil? %>
+    <div class="empty-state">
+      <div class="empty-icon">--o</div>
+      <h2>All words filtered!</h2>
+      <p>
+        Nothing left to sort.
+        <% learning_count = Review.where(status: "learning").count %>
+        <% if learning_count > 0 %>
+          You have <%= learning_count %> word<%= "s" unless learning_count == 1 %> in the learning queue.
+          <%= link_to "Go to review", review_path %>
+        <% end %>
+      </p>
+      <%= link_to "Back to words", words_path, class: "btn btn-outline" %>
+    </div>
+  <% else %>
+    <div class="filter-header">
+      <span class="progress-text">
+        <%= @remaining %> remaining
+        <% if @total > 0 %>
+          &nbsp;&middot;&nbsp;
+          <%= ((@total - @remaining).to_f / @total * 100).round %>% done
+        <% end %>
+      </span>
+      <%= link_to "word list", words_path, class: "link-muted" %>
+    </div>
+
+    <div class="flashcard-wrap" data-controller="flashcard">
+      <div class="flashcard" data-flashcard-target="card"
+           data-action="touchstart->flashcard#touchstart touchend->flashcard#touchend click->flashcard#flip">
+        <div class="card-face card-front">
+          <div class="card-word"><%= @word.text %></div>
+          <div class="flip-hint">Space / tap to flip</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-word"><%= @word.text %></div>
+          <% if @word.definition.present? %>
+            <div class="card-definition"><%= @word.definition %></div>
+          <% else %>
+            <div class="card-definition muted">No definition</div>
+          <% end %>
+          <% if @word.example.present? %>
+            <div class="card-example"><em><%= @word.example %></em></div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <%= form_with url: filter_learning_path(@word), method: :post, id: "form-left", class: "inline-form",
+              data: { turbo_frame: "_top" } do |f| %>
+          <%= f.submit "Learning  ←", class: "btn btn-learning" %>
+        <% end %>
+
+        <%= form_with url: filter_skip_path(@word), method: :post, id: "form-skip", class: "inline-form",
+              data: { turbo_frame: "_top" } do |f| %>
+          <%= f.submit "Skip  S", class: "btn btn-skip" %>
+        <% end %>
+
+        <%= form_with url: filter_known_path(@word), method: :post, id: "form-right", class: "inline-form",
+              data: { turbo_frame: "_top" } do |f| %>
+          <%= f.submit "Known  →", class: "btn btn-known" %>
+        <% end %>
+      </div>
+
+      <div class="key-hint">
+        <kbd>←</kbd> Learning &nbsp;&nbsp;
+        <kbd>Space</kbd> Flip &nbsp;&nbsp;
+        <kbd>→</kbd> Known &nbsp;&nbsp;
+        <kbd>S</kbd> Skip
+      </div>
+    </div>
+  <% end %>
+</div>
