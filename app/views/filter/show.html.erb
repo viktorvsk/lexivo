@@ -27,6 +27,12 @@
       <%= link_to "word list", words_path, class: "link-muted" %>
     </div>
 
+    <% if @total > 0 %>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width: <%= ((@total - @remaining).to_f / @total * 100).round %>%"></div>
+      </div>
+    <% end %>
+
     <div class="flashcard-wrap" data-controller="flashcard">
       <div class="flashcard" data-flashcard-target="card"
            data-action="touchstart->flashcard#touchstart touchend->flashcard#touchend click->flashcard#flip">
@@ -50,7 +56,7 @@
       <div class="card-actions">
         <%= form_with url: filter_learning_path(@word), method: :post, id: "form-left", class: "inline-form",
               data: { turbo_frame: "_top" } do |f| %>
-          <%= f.submit "Learning  ←", class: "btn btn-learning" %>
+          <%= f.submit "Learning ←", class: "btn btn-learning" %>
         <% end %>
 
         <%= form_with url: filter_skip_path(@word), method: :post, id: "form-skip", class: "inline-form",
@@ -60,14 +66,14 @@
 
         <%= form_with url: filter_known_path(@word), method: :post, id: "form-right", class: "inline-form",
               data: { turbo_frame: "_top" } do |f| %>
-          <%= f.submit "Known  →", class: "btn btn-known" %>
+          <%= f.submit "Known →", class: "btn btn-known" %>
         <% end %>
       </div>
 
       <div class="key-hint">
-        <kbd>←</kbd> Learning &nbsp;&nbsp;
+        <kbd>&larr;</kbd> Learning &nbsp;&nbsp;
         <kbd>Space</kbd> Flip &nbsp;&nbsp;
-        <kbd>→</kbd> Known &nbsp;&nbsp;
+        <kbd>&rarr;</kbd> Known &nbsp;&nbsp;
         <kbd>S</kbd> Skip
       </div>
     </div>
