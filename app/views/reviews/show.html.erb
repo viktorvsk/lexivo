@@ -60,17 +60,24 @@
           <%= f.submit "Hard  2", class: "btn btn-skip" %>
         <% end %>
 
+        <%= form_with url: rate_review_path(@review), method: :post, id: "form-q4", class: "inline-form",
+              data: { turbo_frame: "_top" } do |f| %>
+          <%= f.hidden_field :rating, value: "good" %>
+          <%= f.submit "Good  3", class: "btn btn-good" %>
+        <% end %>
+
         <%= form_with url: rate_review_path(@review), method: :post, id: "form-right", class: "inline-form",
               data: { turbo_frame: "_top" } do |f| %>
           <%= f.hidden_field :rating, value: "easy" %>
-          <%= f.submit "Easy  3", class: "btn btn-known" %>
+          <%= f.submit "Easy  4", class: "btn btn-known" %>
         <% end %>
       </div>
 
       <div class="key-hint">
-        <kbd>1</kbd> / <kbd>←</kbd> Forgot &nbsp;&nbsp;
+        <kbd>1</kbd> / <kbd>&larr;</kbd> Forgot &nbsp;&nbsp;
         <kbd>2</kbd> Hard &nbsp;&nbsp;
-        <kbd>3</kbd> / <kbd>→</kbd> Easy
+        <kbd>3</kbd> Good &nbsp;&nbsp;
+        <kbd>4</kbd> / <kbd>&rarr;</kbd> Easy
       </div>
     </div>
   <% end %>
